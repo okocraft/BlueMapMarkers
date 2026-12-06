@@ -1,55 +1,38 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.jcommon)
+    alias(libs.plugins.paperPlugin)
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    setupPaperRepository()
-    setupJUnit(libs.junit.bom)
-    setupMockito(libs.mockito)
-
-    repositories {
-        mavenCentral()
-        maven {
-            url = uri("https://maven.enginehub.org/repo/")
-        }
-        maven {
-            url = uri("https://repo.bluecolored.de/releases")
-        }
-    }
-
-    commonDependencies {
-        compileOnly(libs.paper.api)
-        compileOnly(libs.bluemap)
-        compileOnly(libs.worldguard) {
-            // WorldGuard strictly constrains Guava/Gson to older versions than Paper API requires
-            exclude(group = "com.google.guava", module = "guava")
-            exclude(group = "com.google.code.gson", module = "gson")
-        }
-
-        compileOnly(libs.configurate.yaml)
-        testImplementation(libs.configurate.yaml)
-
-        testImplementation(libs.junit.jupiter)
-        testImplementation(libs.paper.api)
-        testImplementation(libs.bluemap)
-        testImplementation(libs.worldguard) {
-            // Keep the test runtime aligned with the production dependency constraints.
-            exclude(group = "com.google.guava", module = "guava")
-            exclude(group = "com.google.code.gson", module = "gson")
-        }
-    }
+repositories {
+    mavenCentral()
+    maven("https://maven.enginehub.org/repo/")
+    maven("https://repo.bluecolored.de/releases")
 }
 
+paperPlugin {
+    paper(libs.paper.api)
+    jarName = "BlueMapMarkers-${project.version}"
+}
 
-tasks.processResources {
-    val resourceTokens = mapOf("projectVersion" to project.version.toString())
+tests {
+    junit(libs.junit.bom)
+    mockito(libs.mockito)
+}
 
-    inputs.properties(resourceTokens)
+dependencies {
+    compileOnly(libs.bluemap)
+    compileOnly(libs.worldguard) {
+        // WorldGuard strictly constrains Guava/Gson to older versions than Paper API requires
+        exclude(group = "com.google.guava", module = "guava")
+        exclude(group = "com.google.code.gson", module = "gson")
+    }
+    compileOnly(libs.configurate.yaml)
 
-    filesMatching("plugin.yml") {
-        expand(resourceTokens)
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.configurate.yaml)
+    testImplementation(libs.bluemap)
+    testImplementation(libs.worldguard) {
+        // Keep the test runtime aligned with the production dependency constraints.
+        exclude(group = "com.google.guava", module = "guava")
+        exclude(group = "com.google.code.gson", module = "gson")
     }
 }
