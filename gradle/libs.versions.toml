@@ -2,7 +2,7 @@
 
 paper = "26.3.build.277-stable"
 bluemap = "2.8.0"
-worldguard = "7.0.21"
+worldguard = "7.0.22"
 
 configurate = "4.2.0"
 
