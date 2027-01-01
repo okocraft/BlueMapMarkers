@@ -1,9 +1,9 @@
 package net.okocraft.bluemapmarkers.config;
 
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Required;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 import java.io.IOException;
 import java.nio.file.Path;
