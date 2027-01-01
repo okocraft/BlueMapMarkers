@@ -10,6 +10,7 @@ repositories {
 
 paperPlugin {
     paper(libs.paper.api)
+    paperDescriptor()
     jarName = "BlueMapMarkers-${project.version}"
 }
 
