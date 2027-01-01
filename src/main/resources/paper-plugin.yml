@@ -1,0 +1,15 @@
+name: BlueMapMarkers
+api-version: '${minecraftVersion}'
+main: net.okocraft.bluemapmarkers.BlueMapMarkersPlugin
+version: ${projectVersion}
+authors: [ Siroshun09 ]
+folia-supported: true
+
+dependencies:
+  server:
+    BlueMap:
+      load: BEFORE
+      required: true
+    WorldGuard:
+      load: BEFORE
+      required: false
