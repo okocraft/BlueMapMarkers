@@ -1,6 +1,7 @@
 name: BlueMapMarkers
 api-version: '${minecraftVersion}'
 main: net.okocraft.bluemapmarkers.BlueMapMarkersPlugin
+loader: net.okocraft.bluemapmarkers.BlueMapMarkersLoader
 version: ${projectVersion}
 authors: [ Siroshun09 ]
 folia-supported: true
